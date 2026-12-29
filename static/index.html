@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desmonta</title>
+<link rel="icon" href="/static/img/bateria.webp">
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+
+<main id="inicio">
+  <section class="chamada">
+    <p class="marca">Desmonta</p>
+    <h1>Tire um instrumento. Toque no lugar dele.</h1>
+    <div id="solta">
+      <input type="file" id="arquivo" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" class="oculto">
+      <label for="arquivo" class="botao grande">Escolher música</label>
+      <p>ou arraste o arquivo para cá</p>
+    </div>
+    <fieldset>
+      <legend>Separação</legend>
+      <label><input type="radio" name="modo" value="rapido" checked><span><b>Rápida</b>Pede cerca de 4 GB de vídeo</span></label>
+      <label><input type="radio" name="modo" value="melhor"><span><b>Melhor</b>Pede cerca de 7 GB de vídeo</span></label>
+      <label><input type="radio" name="modo" value="maxima"><span><b>Máxima</b>Igual à Melhor, 6 vezes mais lenta</span></label>
+    </fieldset>
+    <button id="demo" class="botao simples">Testar com a música de demonstração</button>
+  </section>
+  <img class="disco" src="/static/img/disco.webp" alt="Disco de vinil partido em quatro, com microfone, baixo, bateria e teclado">
+  <section id="biblioteca" hidden>
+    <h2>Suas músicas</h2>
+    <ul id="lista"></ul>
+  </section>
+</main>
+
+<main id="espera" hidden>
+  <div class="danca" aria-hidden="true">
+    <img src="/static/img/voz.webp" alt=""><img src="/static/img/bateria.webp" alt=""><img src="/static/img/baixo.webp" alt=""><img src="/static/img/outros.webp" alt="">
+  </div>
+  <h2 id="etapa" role="status">Lendo a música</h2>
+  <progress id="barra" max="100" aria-label="Progresso"></progress>
+  <p id="detalhe"></p>
+  <button id="voltar-erro" class="botao" hidden>Voltar</button>
+</main>
+
+<main id="mesa" hidden>
+  <header>
+    <button id="voltar" class="botao simples">Trocar música</button>
+    <h1 id="titulo"></h1>
+    <button id="exportar" class="botao">Baixar esta mixagem</button>
+  </header>
+  <div id="faixas">
+    <div id="regua-linha"><span class="dica">Arraste aqui para repetir um trecho</span><canvas id="regua"></canvas><span></span></div>
+    <div id="agulha" aria-hidden="true"></div>
+    <div id="trecho" aria-hidden="true" hidden></div>
+  </div>
+  <footer>
+    <button id="tocar" aria-label="Tocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="tocar-icone" d="M7 4v16l13-8z"/></svg></button>
+    <output id="tempo">0:00 / 0:00</output>
+    <div class="grupo" role="group" aria-label="Repetir trecho">
+      <button id="marca-a">Início</button><button id="marca-b">Fim</button><button id="limpa" disabled>Limpar</button>
+    </div>
+    <div class="grupo" role="group" aria-label="Velocidade" id="velocidades"></div>
+    <p class="teclas"><kbd>espaço</kbd> toca <kbd>1</kbd>–<kbd>4</kbd> tira a faixa <kbd>←</kbd><kbd>→</kbd> 5 s</p>
+  </footer>
+</main>
+
+<p id="aviso" role="alert" hidden></p>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

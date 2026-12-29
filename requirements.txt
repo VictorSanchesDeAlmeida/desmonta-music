@@ -1,0 +1,2 @@
+stem-fission @ https://github.com/facebookresearch/stem-fission/archive/68b464ecb92f6d6b60747e52a46279b77e401db5.zip
+numpy
