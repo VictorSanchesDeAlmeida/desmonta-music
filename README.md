@@ -25,6 +25,8 @@ python -m venv .venv
 
 No Linux, a ativação é `source .venv/bin/activate`.
 
+Se a pasta `.venv` já existir, apague-a antes. Os pacotes são instalados para uma versão específica do Python, e recriar o ambiente por cima com outra versão faz o PyTorch parar de abrir.
+
 Instale o PyTorch com suporte à placa de vídeo e depois as outras dependências:
 
 ```

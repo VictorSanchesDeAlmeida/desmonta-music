@@ -115,8 +115,8 @@ def explicar(erro):
         return "Faltou memória na placa de vídeo. Feche jogos e outros programas ou use o modo Rápido."
     if "urlopen" in texto or "HTTPError" in texto or "URLError" in texto:
         return "Não consegui baixar o modelo. Confira a internet e tente de novo."
-    if isinstance(erro, ModuleNotFoundError):
-        return "Falta instalar as dependências. Siga o passo a passo do README."
+    if isinstance(erro, ImportError):
+        return "As dependências não foram instaladas ou são de outra versão do Python. Refaça a instalação do README."
     return f"Algo deu errado ao separar: {texto[:300]}"
 
 
@@ -255,6 +255,12 @@ def placa():
         import torch
     except ModuleNotFoundError:
         return "Stem Fission não instalado (veja o README): só a música de demonstração vai funcionar."
+    except (ImportError, OSError):
+        versao = f"{sys.version_info.major}.{sys.version_info.minor}"
+        return (
+            f"O PyTorch está instalado, mas não abriu com este Python ({versao}).\n"
+            "Apague a pasta .venv e refaça a instalação do README. Por enquanto, só a demonstração vai funcionar."
+        )
     if torch.cuda.is_available():
         memoria = torch.cuda.get_device_properties(0).total_memory / 2**30
         return f"Placa: {torch.cuda.get_device_name(0)} ({memoria:.0f} GB)"
